@@ -1,0 +1,102 @@
+vibe coder 
+编译器
+
+meaning - add if it's verb or noun or adj etc
+
+generate the meanings and example sentences of all forms of a verb.
+
+SQLite to store vocab
+
+i might upgrade to PostgreSQL later so make the format/schema transferrable
+
+add mood - dance kaomoji
+
+练习模式
+
+=============
+You are making a cute, kid-friendly English vocab card in JSON.
+
+Follow this exact schema:
+{
+  "<word>": {
+    "type": ["noun"|"verb"|"adjective"|...],      //all meanings of the word
+    "phonetic": "<IPA in slashes, e.g., /kənˈstɪtʃuənt/>",
+    "meanings": [
+      { "definition": "<short, plain, child-friendly>",
+        "emoji": "<1 emoji>",
+        "type": "<part-of-speech>" }
+    ], //all meanings of the word
+    "kaomoji": "<kaomoji that matches the vibe/meaning>",
+    "kaomoji_meaning": "<ALL CAPS cute shout that matches the word’s core meaning>",
+    "synonyms": ["<6 concise synonyms max, 3 min>"],
+    "examples": [
+      { "sentence": "<Example 1 (ends with 1 emoji)>", "type": "<pos>" },
+      { "sentence": "<Example 2 (ends with 1 emoji)>", "type": "<pos>" }
+      // at least 1 sentence for each meaning. 3 sentences at least for each word.
+    ],
+    "memory_trick": "<short playful joke about the word, like an idiom, with 1 emoji>",
+    "nuance": "<brief usage note; contrasts, domains, register>",
+    "opposites": ["<3–6 antonyms or conceptual opposites>"]
+  }
+}
+
+Rules:
+- Keep language simple and lively; kid can get it at a glance.
+- Meanings: all meanins you can find, each with exactly one fitting emoji.
+- Examples: natural, short, end with ONE emoji (we TTS-strip emojis later).
+- Kaomoji MUST fit the meaning’s feeling (e.g., proud/joyful/sad/spooky).
+- "kaomoji_meaning" is an excited banner in ALL CAPS (e.g., "I’M PART OF THE TEAM!").
+- Memory trick: playful, punchy, 1 emoji max.
+- If a POS doesn’t apply, don’t add it.
+- Keep lists tight; no filler synonyms.
+- Make sure to use the correct escape form (with \)
+- There needs to be at least 3 example sentences for each word.
+
+Now generate the JSON for the word: "<WORD>"
+
+
+============
+best: 10 per request
+====================
+
+"constituent": {
+    "type": ["noun", "adjective"],
+    "phonetic": "/kənˈstɪtʃuənt/",
+    "meanings": [
+      {
+        "definition": "A part that makes up the whole",
+        "emoji": "🧩",
+        "type": "noun"
+      },
+      {
+        "definition": "A voter who elects representatives",
+        "emoji": "🗳️",
+        "type": "noun"
+      },
+      {
+        "definition": "Being a necessary part of something",
+        "emoji": "⚙️",
+        "type": "adjective"
+      }
+    ],
+    "kaomoji": "◝(⁰▿⁰)◜",
+    "kaomoji_meaning": "I'M PART OF THE TEAM!",
+    "synonyms": ["component", "element", "ingredient", "voter", "member", "part"],
+    "examples": [
+      {
+        "sentence": "Sugar is a main constituent of candy 🍬",
+        "type": "noun"
+      },
+      {
+        "sentence": "The senator listened to her constituents' complaints 👥",
+        "type": "noun"
+      },
+      {
+        "sentence": "Trust is a constituent element of friendship 🤝",
+        "type": "adjective"
+      }
+    ],
+    "memory_trick": "CONSTITUENT = CON-STITCH-YOU-ENT (stitching you into the whole! 🧵)",
+    "nuance": "In politics = voters; in general = parts of something",
+    "opposites": ["whole", "entirety", "non-voter", "outsider", "bystander"]
+  }

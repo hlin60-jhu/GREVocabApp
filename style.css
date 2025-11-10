@@ -1,0 +1,618 @@
+/* style.css - ULTRA DENSE VERSION WITH BOLDER FONTS */
+
+/* Import a friendly font */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    color: #333;
+}
+
+/* Main container - TIGHTER */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 20px 25px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* Title - SMALLER */
+h1 {
+    text-align: center;
+    color: #5a67d8;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Search area - COMPACT */
+.search-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#searchBox {
+    flex: 1;
+    padding: 10px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 50px;
+    font-size: 0.95em;
+    font-family: 'Quicksand', sans-serif;
+    transition: all 0.3s ease;
+    background: #f7fafc;
+}
+
+#searchBox:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 3px 15px rgba(102, 126, 234, 0.1);
+}
+
+button {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.95em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Quicksand', sans-serif;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Word display card - ULTRA TIGHT */
+.word-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.5s ease;
+    position: relative;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Word header with badges */
+.word-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* Word title - MUCH SMALLER */
+.word-title {
+    font-size: 1.6em;
+    color: #5a67d8;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* ===== PHONETICS ===== */
+.phonetics-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 8px 0;
+}
+
+.word-title .phonetic-ipa {
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    font-size: 0.6em;           /* smaller font size */
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 6px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 6px rgba(109,40,217,0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* music symbol only */
+.word-title .phonetic-ipa::before {
+    content: "🎵 ";
+    font-size: 0.9em;
+    color: #a5b4fc;
+}
+
+/* Meaning section - ULTRA COMPACT WITH BOLD */
+.meaning-section {
+    background: #f7fafc;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+}
+
+.meaning-item {
+    display: flex;
+    align-items: start;
+    margin-bottom: 3px;
+    font-size: 0.9em;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.meaning-item:last-child { margin-bottom: 0; }
+
+.emoji-icon {
+    font-size: 1em;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+/* Kaomoji section - MUCH SMALLER BUT BOLDER */
+.kaomoji-section {
+    text-align: center;
+    font-size: 1.3em;
+    color: #764ba2;
+    margin: 10px 0;
+    padding: 10px;
+    background: #faf5ff;
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.kaomoji-meaning {
+    font-size: 0.8em;
+    color: #6b21a8;
+    margin-top: 5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(118, 75, 162, 0.1);
+}
+
+@supports not (-webkit-background-clip: text) {
+    .kaomoji-meaning {
+        color: #764ba2;
+        text-shadow: 0 1px 3px rgba(118, 75, 162, 0.2);
+    }
+}
+
+/* Synonyms and antonyms - SUPER COMPACT */
+.word-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 6px 0;
+}
+
+.word-tag {
+    background: #edf2f7;
+    color: #4a5568;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.word-tag:hover { background: #e2e8f0; }
+
+.synonym-tag { background: #e6fffa; color: #047857; }
+.antonym-tag { background: #fee2e2; color: #dc2626; }
+
+/* ADD SPACE AFTER OPPOSITES */
+.word-list:last-of-type { margin-bottom: 15px; }
+
+/* Example sentences - VERY COMPACT BUT BOLDER */
+.example-section { margin-top: 8px; }
+
+.example-sentence {
+    background: #f0fdf4;
+    border-left: 3px solid #10b981;
+    padding: 6px 10px;
+    margin-bottom: 5px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.85em;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.example-sentence:last-child { margin-bottom: 0; }
+
+.sentence-type {
+    display: inline-block;
+    background: #10b981;
+    color: white;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 0.7em;
+    margin-left: 6px;
+    font-weight: 700;
+}
+
+/* Nuance section - COMPACT BUT BOLDER */
+.nuance-section {
+    background: #ede9fe;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #6b21a8;
+    font-style: italic;
+    font-size: 0.85em;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+/* Memory trick section - COMPACT BUT BOLDER */
+.memory-trick {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 0.85em;
+    line-height: 1.3;
+    border: 1px dashed #f59e0b;
+    font-weight: 600;
+}
+.memory-trick::before { content: "💡 "; font-size: 1.1em; }
+
+/* Section headers - TINY BUT BOLD */
+.section-header {
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 3px;
+    font-size: 0.85em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Loading & Not found */
+.loading {
+    text-align: center;
+    padding: 20px;
+    font-size: 1em;
+    color: #718096;
+}
+.not-found {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.1em;
+    color: #e53e3e;
+}
+
+/* Bookmark button - SMALLER */
+.bookmark-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+.bookmark-btn:hover { transform: scale(1.1); }
+.bookmarked { color: #f59e0b; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    h1 { font-size: 1.5em; margin-bottom: 10px; }
+    .search-area { flex-direction: column; gap: 8px; }
+    #searchBox, button { width: 100%; }
+    .word-title { font-size: 1.4em; }
+    .kaomoji-section { font-size: 1.2em; }
+}
+
+/* Subtle animations */
+.emoji-icon { display: inline-block; animation: bounce 2s infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+
+/* Smooth transitions */
+* { transition: all 0.2s ease; }
+
+/* Colored sentence type tags */
+.sentence-type.verb { background: #3b82f6; }
+.sentence-type.adjective { background: #8b5cf6; }
+.sentence-type.noun { background: #ec4899; }
+.sentence-type.adverb { background: #f59e0b; }
+
+/* Word type badge in meanings section (fallback) */
+.word-type-badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:0.75em; font-weight:600; margin-left:10px; color:white; background:#808080; }
+.word-type-badge.noun { background:#ec4899; }
+.word-type-badge.verb { background:#3b82f6; }
+.word-type-badge.adjective { background:#8b5cf6; }
+.word-type-badge.adverb { background:#f59e0b; }
+
+.tts-btn {
+  background: #ede9fe;
+  color: #6d28d9;
+  border: none;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  line-height: 32px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(109,40,217,0.15);
+}
+.tts-btn:hover { background: #e9d5ff; transform: translateY(-1px); }
+.tts-btn:active { transform: translateY(0); }
+
+/* Kawaii TTS button */
+.tts-btn.kawaii {
+  background: #fde7ff;
+  color: #8b5cf6;
+  border: none;
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+  line-height: 34px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(139, 92, 246, 0.25);
+  position: relative;
+}
+.tts-btn.kawaii:hover { transform: translateY(-1px) scale(1.03); }
+.tts-btn.kawaii:active { transform: translateY(0) scale(0.98); }
+
+/* subtle sparkle around the kaomoji section */
+.kaomoji-section {
+  position: relative;
+  overflow: visible;
+}
+.kaomoji-section::after {
+  content: "✧ ✦ ✧";
+  position: absolute;
+  right: 10px;
+  top: -4px;
+  font-size: 0.8em;
+  color: #c4b5fd;
+  animation: twinkle 1.8s infinite ease-in-out;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50%      { opacity: 1;   transform: translateY(-2px); }
+}
+
+/* make IPA feel clickable */
+.word-title .phonetic-ipa {
+  cursor: pointer;
+}
+.word-title .phonetic-ipa:hover {
+  filter: brightness(1.05);
+}
+
+/* whole kaomoji area is clickable + floaty */
+.kaomoji-section {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform;
+}
+.kaomoji-section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.18);
+}
+
+/* === PATCH: replace sparkles with 🎵 & add 🎵 to examples === */
+
+.kaomoji-section::before {
+  content: "🎵";
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  font-size: 0.9em;
+  opacity: 0.95;
+}
+
+
+.kaomoji-section::after {
+  content: none !important;
+}
+
+
+.example-sentence {
+  position: relative;          
+  padding-right: 28px;         
+}
+
+.example-sentence::after {
+  content: "🎵";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.9;
+}
+
+/* === PATCH: add 🎵 next to synonyms & opposites chips === */
+.word-tag.synonym-tag::before,
+.word-tag.antonym-tag::before {
+  content: "🎵";
+  margin-right: 6px;
+  opacity: 0.9;
+  display: inline-block;
+  transform: translateY(1px);
+}
+
+/* === FX PACK for 🎵 emojis: glow + shimmer + 3D wobble on hover === */
+
+/* target all the music notes you added */
+.kaomoji-section::before,
+.example-sentence::after,
+.word-tag.synonym-tag::before,
+.word-tag.antonym-tag::before {
+  display: inline-block;
+  /* gentle glow */
+  text-shadow:
+    0 0 2px rgba(167,139,250,0.8),
+    0 0 6px rgba(167,139,250,0.6),
+    0 0 12px rgba(139,92,246,0.45);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12));
+  /* shimmer + breathing */
+  animation:
+    music-glow 2.2s ease-in-out infinite,
+    music-shimmer 1.8s linear infinite;
+  transform-origin: center;
+}
+
+/* hover = tiny 3D wobble */
+.kaomoji-section:hover::before,
+.example-sentence:hover::after,
+.word-tag.synonym-tag:hover::before,
+.word-tag.antonym-tag:hover::before {
+  animation:
+    music-glow-boost 1.3s ease-in-out infinite,
+    music-shimmer 1.4s linear infinite,
+    music-wobble 0.9s ease-in-out infinite;
+}
+
+/* Keyframes */
+/* soft breathing glow */
+@keyframes music-glow {
+  0%,100% {
+    text-shadow:
+      0 0 2px rgba(167,139,250,0.7),
+      0 0 6px rgba(167,139,250,0.5),
+      0 0 10px rgba(139,92,246,0.35);
+    transform: translateZ(0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    text-shadow:
+      0 0 4px rgba(167,139,250,0.9),
+      0 0 10px rgba(167,139,250,0.7),
+      0 0 16px rgba(139,92,246,0.55);
+    transform: translateZ(0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* stronger glow on hover */
+@keyframes music-glow-boost {
+  0%,100% {
+    text-shadow:
+      0 0 3px rgba(167,139,250,0.95),
+      0 0 10px rgba(167,139,250,0.8),
+      0 0 18px rgba(139,92,246,0.6);
+    transform: translateZ(0) scale(1.08);
+  }
+  50% {
+    text-shadow:
+      0 0 5px rgba(167,139,250,1),
+      0 0 14px rgba(167,139,250,0.9),
+      0 0 24px rgba(139,92,246,0.75);
+    transform: translateZ(0) scale(1.12);
+  }
+}
+
+/* subtle light sweep (fake shimmer) */
+@keyframes music-shimmer {
+  0%   { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12)) brightness(1); }
+  50%  { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12)) brightness(1.12) }
+  100% { filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12)) brightness(1); }
+}
+
+/* tiny 3D wobble */
+@keyframes music-wobble {
+  0%   { transform: rotate(0deg) translateZ(0) }
+  25%  { transform: rotate(-6deg) translateZ(0) }
+  50%  { transform: rotate(0deg) translateZ(0) }
+  75%  { transform: rotate(6deg) translateZ(0) }
+  100% { transform: rotate(0deg) translateZ(0) }
+}
+
+/* === PATCH: apply the same FX to the IPA 🎵 too === */
+
+/* base glow + shimmer for the IPA music note */
+.word-title .phonetic-ipa::before {
+  display: inline-block;                 /* allow transforms */
+  text-shadow:
+    0 0 2px rgba(167,139,250,0.8),
+    0 0 6px rgba(167,139,250,0.6),
+    0 0 12px rgba(139,92,246,0.45);
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.12));
+  animation:
+    music-glow 2.2s ease-in-out infinite,
+    music-shimmer 1.8s linear infinite;
+  transform-origin: center;
+}
+
+/* hover = stronger glow + tiny wobble on the IPA too */
+.word-title .phonetic-ipa:hover::before {
+  animation:
+    music-glow-boost 1.3s ease-in-out infinite,
+    music-shimmer 1.4s linear infinite,
+    music-wobble 0.9s ease-in-out infinite;
+}
+
+/* === PATCH: float-on-hover for IPA, chips, and example sentences === */
+
+/* IPA bubble */
+.word-title .phonetic-ipa {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform;
+}
+.word-title .phonetic-ipa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.18);
+}
+
+/* Synonyms & Opposites chips */
+.word-tag.synonym-tag,
+.word-tag.antonym-tag {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform;
+}
+.word-tag.synonym-tag:hover,
+.word-tag.antonym-tag:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.18);
+}
+
+/* Example sentences */
+.example-sentence {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  will-change: transform;
+}
+.example-sentence:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.18); /* a soft green glow to match the left border */
+}
